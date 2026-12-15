@@ -1,0 +1,22 @@
+name: Semgrep SAST Audit
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  semgrep-scan:
+    name: Scan Vulnerable vs Patched Code
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run Semgrep on Vulnerable App
+        run: semgrep scan --config=p/java --config=p/owasp-top-ten --config=p/secrets vulnerable-app/ || true
+
+      - name: Run Semgrep on Patched App
+        run: semgrep scan --config=p/java --config=p/owasp-top-ten --config=p/secrets patched-app/ || true
