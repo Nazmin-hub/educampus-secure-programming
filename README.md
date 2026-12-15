@@ -42,3 +42,18 @@ flowchart LR
     Auth --> DBConn
     DBConn --> DB
 ```
+
+## Project Structure
+* `sql/schema.sql` — MySQL database schema and sample student grade records.
+* `vulnerable-app/` — Original insecure Java Servlets containing all 6 case study flaws.
+* `patched-app/` — Hardened Java Servlets with secure coding mitigations.
+* `.github/workflows/semgrep.yml` — Automated SAST security audit pipeline via Semgrep.
+
+## Setup & Deployment Guide
+1. **Database Setup:**
+   Import `sql/schema.sql` into your local MySQL server.
+2. **Environment Variables (Required for `patched-app`):**
+   ```bash
+   export EDUCAMPUS_DB_URL="jdbc:mysql://localhost:3306/educampus"
+   export EDUCAMPUS_DB_USER="db_admin"
+   export EDUCAMPUS_DB_PASS="your_secure_password"
