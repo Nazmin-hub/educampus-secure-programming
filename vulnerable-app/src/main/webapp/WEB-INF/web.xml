@@ -1,0 +1,12 @@
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>EduCampus Vulnerable Portal</display-name>
+
+    <!-- FLAW 2: No session timeout (-1) and missing HttpOnly/Secure cookie flags -->
+    <session-config>
+        <session-timeout>-1</session-timeout>
+    </session-config>
+</web-app>
